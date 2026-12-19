@@ -163,16 +163,13 @@ public class GeneralRocketLoader {
 			// Search for entry with name *.ork
 			ZipInputStream in = new ZipInputStream(source);
 			ZipEntry entry = in.getNextEntry();
+			while (entry != null && !entry.getName().matches(".*\\.([oO][rR][kK]|[rR][kK][tT]|[cC][dD][xX]1)$")) {
+				entry = in.getNextEntry();
+			}
 			if (entry == null) {
 				throw new RocketLoadException("Unsupported or corrupt file.");
 			}
-			if (entry.getName().matches(".*\\.[oO][rR][kK]$")) {
-				loadRocket(in, fileName);
-			} else if (entry.getName().matches(".*\\.[rR][kK][tT]$")) {
-				loadRocket(in, fileName);
-			} else if (entry.getName().matches(".*\\.[cC][dD][xX]1$")) {
-				loadRocket(in, fileName);
-			}
+			loadRocket(in, fileName);
 			in.close();
 			return;
 		}
