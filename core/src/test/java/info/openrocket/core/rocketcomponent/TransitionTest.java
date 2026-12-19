@@ -175,4 +175,29 @@ public class TransitionTest extends BaseTestCase {
 		transition.calculateProperties();
 	}
 
+	/**
+	 * Deleting the body tube that two neighbours take their radius from leaves them referring to each other.
+	 * Neither can supply a radius, so both must fall back to the default instead of becoming negative.
+	 */
+	@Test
+	public void testAutomaticRadiusWithoutSource() {
+		Rocket rocket = new Rocket();
+		AxialStage stage = new AxialStage();
+		rocket.addChild(stage);
+		NoseCone nose = new NoseCone();
+		BodyTube tube = new BodyTube(0.3, 0.04);
+		Transition transition = new Transition();
+		stage.addChild(nose);
+		stage.addChild(tube);
+		stage.addChild(transition);
+		nose.setAftRadiusAutomatic(true, true);
+		transition.setForeRadiusAutomatic(true, true);
+		assertEquals(0.04, nose.getAftRadius(), EPSILON);
+		assertEquals(0.04, transition.getForeRadius(), EPSILON);
+
+		stage.removeChild(tube);
+
+		assertEquals(SymmetricComponent.DEFAULT_RADIUS, nose.getAftRadius(), EPSILON);
+		assertEquals(SymmetricComponent.DEFAULT_RADIUS, transition.getForeRadius(), EPSILON);
+	}
 }

@@ -81,15 +81,13 @@ public class Transition extends SymmetricComponent implements InsideColorCompone
 	/**
 	 * Returns the automatic radius from the front, taken from the previous
 	 * component. Returns the default radius if there
-	 * is no previous component.
+	 * is no previous component, or if it cannot supply a radius.
 	 */
 	protected double getAutoForeRadius() {
 		SymmetricComponent c = this.getPreviousSymmetricComponent();
-		if (c != null) {
-			return c.getFrontAutoRadius();
-		} else {
-			return DEFAULT_RADIUS;
-		}
+		double r = (c != null) ? c.getFrontAutoRadius() : -1;
+		// The neighbour returns a negative value when it cannot supply a radius itself
+		return (r >= 0) ? r : DEFAULT_RADIUS;
 	}
 
 	/**
@@ -192,15 +190,13 @@ public class Transition extends SymmetricComponent implements InsideColorCompone
 	/**
 	 * Returns the automatic radius from the rear, taken from the next component.
 	 * Returns the default radius if there
-	 * is no next component.
+	 * is no next component, or if it cannot supply a radius.
 	 */
 	protected double getAutoAftRadius() {
 		SymmetricComponent c = this.getNextSymmetricComponent();
-		if (c != null) {
-			return c.getRearAutoRadius();
-		} else {
-			return DEFAULT_RADIUS;
-		}
+		double r = (c != null) ? c.getRearAutoRadius() : -1;
+		// The neighbour returns a negative value when it cannot supply a radius itself
+		return (r >= 0) ? r : DEFAULT_RADIUS;
 	}
 
 	/**
