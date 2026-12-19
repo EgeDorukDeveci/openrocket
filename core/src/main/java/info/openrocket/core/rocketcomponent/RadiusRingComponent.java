@@ -89,7 +89,7 @@ public abstract class RadiusRingComponent extends RingComponent implements Coaxi
 			}
 		}
 
-		if (MathUtil.equals(innerRadius, r))
+		if (MathUtil.equals(innerRadius, r) && !isInnerRadiusAutomatic())
 			return;
 
 		innerRadius = r;
